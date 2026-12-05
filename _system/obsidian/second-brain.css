@@ -1,0 +1,197 @@
+/* ============================================================
+   Second Brain look
+   Toggle: Settings → Appearance → CSS snippets → second-brain
+   ============================================================ */
+
+body {
+  --sb-concept: #6ea8fe;
+  --sb-tool: #4ade80;
+  --sb-technique: #fbbf24;
+  --sb-idea: #c084fc;
+  --sb-accent: #8b7cf6;
+  --sb-accent-soft: rgba(139, 124, 246, 0.14);
+
+  --font-text-theme: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-interface-theme: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --file-line-width: 700px;
+  --line-height-normal: 1.72;
+  --interactive-accent: var(--sb-accent);
+  --text-accent: var(--sb-accent);
+}
+
+.theme-dark {
+  --background-primary: #0e1014;
+  --background-primary-alt: #12151b;
+  --background-secondary: #0a0c0f;
+  --background-secondary-alt: #0a0c0f;
+  --background-modifier-border: #1c2028;
+  --text-normal: #e7e9ef;
+  --text-muted: #9aa3b4;
+  --text-faint: #5f6878;
+  --tab-container-background: #0a0c0f;
+  --titlebar-background: #0a0c0f;
+  --titlebar-background-focused: #0a0c0f;
+}
+
+/* ---------- Graph ---------- */
+.workspace-leaf-content[data-type="graph"] {
+  --graph-node: #8a93a6;
+  --graph-node-unresolved: #3a404c;
+  --graph-node-focused: var(--sb-accent);
+  --graph-line: rgba(160, 170, 205, 0.28);
+  --graph-text: #d5d9e3;
+}
+.workspace-leaf-content[data-type="graph"] .view-content {
+  background:
+    radial-gradient(900px 600px at 30% 25%, rgba(110, 168, 254, 0.07), transparent 60%),
+    radial-gradient(900px 700px at 75% 75%, rgba(192, 132, 252, 0.08), transparent 60%),
+    var(--background-primary);
+}
+.workspace-leaf-content[data-type="graph"] .graph-controls {
+  background: rgba(14, 16, 20, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+}
+
+/* ---------- Reading notes ---------- */
+.markdown-rendered {
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.inline-title {
+  font-size: 2.15em;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  background: linear-gradient(92deg, #f4f2ff 0%, #b7adff 45%, #8b7cf6 80%, #ec4899 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  width: fit-content;
+  margin-bottom: 0.6em;
+}
+.theme-light .inline-title {
+  background: linear-gradient(92deg, #1b1d24 0%, #5a4fd1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Section labels: a paragraph that starts with **Label** becomes a small header */
+.markdown-rendered p > strong:first-child {
+  display: block;
+  margin: 1.9em 0 0.35em;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sb-accent);
+}
+.markdown-rendered p > strong:first-child + br { display: none; }
+
+/* Links */
+.markdown-rendered .internal-link {
+  color: #b8b0ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 124, 246, 0.35);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.markdown-rendered .internal-link:hover {
+  color: #ffffff;
+  border-bottom-color: var(--sb-accent);
+}
+.markdown-rendered .external-link {
+  color: #9cc3ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(110, 168, 254, 0.3);
+}
+
+/* The one Instagram link at the bottom → pill */
+.markdown-rendered a.external-link[href*="instagram.com/reel"] {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.4em;
+  padding: 0.38em 1em;
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16));
+  color: #f6b3d6;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.markdown-rendered a.external-link[href*="instagram.com/reel"]:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(139, 92, 246, 0.28));
+}
+
+/* "Related" line → chips (the one labelled paragraph with no line break) */
+.markdown-rendered p:has(> strong:first-child):not(:has(> br)) {
+  font-size: 0;           /* hides the " · " separators */
+}
+.markdown-rendered p:has(> strong:first-child):not(:has(> br)) > strong:first-child {
+  font-size: 11.5px;
+}
+.markdown-rendered p:has(> strong:first-child):not(:has(> br)) > .internal-link {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid rgba(139, 124, 246, 0.3);
+  border-radius: 999px;
+  background: rgba(139, 124, 246, 0.1);
+  color: #cfc8ff;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.markdown-rendered p:has(> strong:first-child):not(:has(> br)) > .internal-link:hover {
+  background: rgba(139, 124, 246, 0.22);
+  border-color: var(--sb-accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Lists and code */
+.markdown-rendered ul > li::marker,
+.markdown-rendered ol > li::marker { color: var(--sb-accent); }
+.markdown-rendered li { margin-bottom: 0.25em; }
+.markdown-rendered :not(pre) > code {
+  background: var(--sb-accent-soft);
+  color: #d6d0ff;
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+
+/* ---------- Sidebar ---------- */
+/* Hide machine folders (still on disk, still searchable) */
+.nav-folder:has(> .nav-folder-title[data-path="Second Brain/_evidence"]),
+.nav-folder:has(> .nav-folder-title[data-path="Second Brain/_system"]) {
+  display: none;
+}
+/* Colour dot per idea folder, matching the graph */
+.nav-folder-title[data-path$="/Concepts"] .nav-folder-title-content::before,
+.nav-folder-title[data-path$="/Tools"] .nav-folder-title-content::before,
+.nav-folder-title[data-path$="/Techniques"] .nav-folder-title-content::before,
+.nav-folder-title[data-path$="/Ideas"] .nav-folder-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.nav-folder-title[data-path$="/Concepts"] .nav-folder-title-content::before { background: var(--sb-concept); box-shadow: 0 0 8px var(--sb-concept); }
+.nav-folder-title[data-path$="/Tools"] .nav-folder-title-content::before { background: var(--sb-tool); box-shadow: 0 0 8px var(--sb-tool); }
+.nav-folder-title[data-path$="/Techniques"] .nav-folder-title-content::before { background: var(--sb-technique); box-shadow: 0 0 8px var(--sb-technique); }
+.nav-folder-title[data-path$="/Ideas"] .nav-folder-title-content::before { background: var(--sb-idea); box-shadow: 0 0 8px var(--sb-idea); }
+
+/* Quieter chrome */
+.workspace-tab-header { border-radius: 8px; }
+.view-header-title { font-weight: 600; }
+
+/* Status bar fades until hovered */
+.status-bar { opacity: 0.35; transition: opacity 0.2s ease; background: transparent; border: none; }
+.status-bar:hover { opacity: 1; }

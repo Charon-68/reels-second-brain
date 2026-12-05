@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-12-05",
+  "note": "Published figures for the models this pipeline picks, checked on 2026-12-05. Free tiers and prices change often: each provider's own page is authoritative. quality = Artificial Analysis Intelligence Index v5.0.2 (only compare within v5; the scale is low, e.g. gpt-oss-120b = 4). speed = output tokens per second; est = provider-claimed or a single snapshot, not a median.",
+  "sources": {
+    "Artificial Analysis": "https://artificialanalysis.ai/",
+    "Gemini pricing": "https://aistudio.google.com/docs/pricing",
+    "Gemini rate limits": "https://aistudio.google.com/docs/rate-limits",
+    "Groq rate limits": "https://console.groq.com/docs/rate-limits",
+    "Groq data": "https://console.groq.com/docs/your-data",
+    "NVIDIA build": "https://build.nvidia.com/",
+    "SambaNova rate limits": "https://docs.sambanova.ai/docs/en/models/rate-limits.md",
+    "SambaNova pricing": "https://cloud.sambanova.ai/pricing",
+    "DeepSeek pricing": "https://api-docs.deepseek.com/quick_start/pricing",
+    "DeepSeek updates": "https://api-docs.deepseek.com/updates",
+    "OpenAI models": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+  },
+  "providers": {
+    "gemini": {
+      "trains_on_free": true,
+      "trains_note": "Free-tier prompts may be used to improve Google products.",
+      "free_summary": "About 20 requests a day per Flash model (reported by users; Google doesn't publish it), a few a minute. No card. No free Search grounding.",
+      "models": {
+        "gemini-3.8-flash": {"rpd": 20, "rpm": 5, "tpd": null, "rpd_note": "user-reported", "rpm_note": "est",
+          "price_in": 0.75, "price_out": 3.75, "price_note": "Doubles to $1.50 / $7.50 on 2027-01-01.",
+          "context": 1048576, "max_output": 65536, "speed": 100, "ttft": 9.9, "quality": 30,
+          "video": true, "vision": true, "json": true, "search": false, "search_note": "Search grounding is paid only"}
+      }
+    },
+    "groq": {
+      "trains_on_free": false,
+      "trains_note": "Groq keeps no inference data by default (up to 30 days of logs for abuse or troubleshooting).",
+      "free_summary": "No card. Per model: 30 requests a minute, 1,000 a day, 8k tokens a minute, 200k tokens a day.",
+      "models": {
+        "qwen/qwen3.8-27b": {"rpd": 1000, "rpm": 30, "tpd": 200000, "tpm": 8000,
+          "price_in": 0.80, "price_out": 4.00, "context": 131072, "max_output": 16384,
+          "speed": 450, "speed_est": true, "ttft": null, "quality": 18,
+          "video": false, "vision": true, "json": true, "search": false},
+        "openai/gpt-oss-120b": {"rpd": 1000, "rpm": 30, "tpd": 200000, "tpm": 8000,
+          "price_in": 0.33, "price_out": 0.71, "context": 131072, "max_output": 65536,
+          "speed": 473, "speed_est": true, "ttft": 6.3, "quality": 4,
+          "video": false, "vision": false, "json": true, "search": true, "search_note": "browser_search can't be combined with structured output"},
+        "openai/gpt-oss-20b": {"rpd": 1000, "rpm": 30, "tpd": 200000, "tpm": 8000,
+          "price_in": 0.17, "price_out": 0.36, "context": 131072, "max_output": 65536,
+          "speed": 1000, "speed_est": true, "ttft": 6.8, "quality": null,
+          "video": false, "vision": false, "json": true, "search": true}
+      }
+    },
+    "nvidia": {
+      "trains_on_free": null,
+      "trains_note": "Trial terms reportedly allow NVIDIA to use prompts to improve products (not verified).",
+      "free_summary": "Free developer key, no card: about 40 requests a minute (forum-reported), no published daily cap. Trial use only.",
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {"rpd": null, "rpm": 40, "rpm_note": "forum-reported",
+          "price_in": null, "price_out": null, "context": 262144, "max_output": null,
+          "speed": 329, "ttft": 9.6, "quality": 14,
+          "video": false, "vision": true, "json": true, "search": false},
+        "meta/llama-4-maverick-17b-128e-instruct": {"rpd": null, "rpm": 40,
+          "price_in": null, "price_out": null, "context": 1048576, "max_output": null,
+          "speed": 68, "ttft": 1.1, "quality": null,
+          "video": false, "vision": true, "json": true, "search": false},
+        "openai/gpt-oss-120b": {"rpd": null, "rpm": 40,
+          "price_in": null, "price_out": null, "context": 131072, "max_output": null,
+          "speed": null, "ttft": null, "quality": 4,
+          "video": false, "vision": false, "json": null, "search": false}
+      }
+    },
+    "sambanova": {
+      "trains_on_free": false,
+      "trains_note": "SambaNova says prompts aren't stored or used for training.",
+      "free_summary": "Free tier: 20 requests a minute, 20 a day, 200k tokens a day. Since Aug 2026 a card and a credit purchase may be required. Developer tier: 12,000 a day.",
+      "models": {
+        "gemma-4-31B-it": {"rpd": 20, "rpm": 20, "tpd": 200000,
+          "price_in": 0.38, "price_out": 1.15, "context": 131072, "max_output": null,
+          "speed": 542, "speed_est": true, "ttft": 16.1, "quality": 4,
+          "video": false, "vision": true, "json": null, "search": false},
+        "gpt-oss-120b": {"rpd": 20, "rpm": 20, "tpd": 200000,
+          "price_in": 0.22, "price_out": 0.59, "context": 131072, "max_output": null,
+          "speed": null, "ttft": 4.5, "quality": 4,
+          "video": false, "vision": false, "json": true, "search": false}
+      }
+    },
+    "deepseek": {
+      "trains_on_free": null,
+      "trains_note": "No free tier. The API terms neither confirm nor deny training; data is stored in China.",
+      "free_summary": "No free tier: prepaid balance. Half price off-peak.",
+      "models": {
+        "deepseek-flash": {"rpd": null, "rpm": null,
+          "price_in": 0.30, "price_out": 1.20, "price_note": "Peak, cache miss; half price off-peak.",
+          "context": 1000000, "max_output": 384000, "speed": 167, "ttft": 0.9, "quality": 19,
+          "video": false, "vision": false, "json": true, "search": true, "search_note": "Server-side web search since Nov 2026"},
+        "deepseek-chat": {"retired": true, "retired_note": "Discontinued on 2026-07-24; use deepseek-flash."}
+      }
+    },
+    "openai": {
+      "trains_on_free": false,
+      "trains_note": "No free tier; API data isn't used for training by default.",
+      "free_summary": "Not free: billed per token, separately from ChatGPT plans.",
+      "models": {
+        "gpt-5.4-mini": {"rpd": null, "rpm": 5000,
+          "price_in": 0.75, "price_out": 4.50, "context": 400000, "max_output": 128000,
+          "speed": 162, "ttft": 4.7, "quality": null, "quality_note": "Not on AA v5 (v4.1 medium: 30)",
+          "video": false, "vision": true, "json": true, "search": true}
+      }
+    }
+  }
+}

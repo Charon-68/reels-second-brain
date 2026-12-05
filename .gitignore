@@ -1,0 +1,52 @@
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets: keys and the pairing token live in ~/.reels-brain/config.json, outside the repo
+.env
+*.env
+config.json
+!_system/**/package.json
+
+# Obsidian per-device state
+.obsidian/
+
+# Your own captures never belong in the repo: third-party captions, transcripts,
+# frames and Reel notes are someone else's content, and your saves are private.
+Reels/*
+!Reels/.gitkeep
+_evidence/*
+!_evidence/.gitkeep
+_archive/
+Digest.md
+REMARKS.md
+
+# Media
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.wav
+
+# Brain Map web app: dependencies and build output (rebuild with `npm run build`)
+node_modules/
+_system/web/dist/
+*.tsbuildinfo
+_system/extension/store/dist/
+
+# Per-device behaviour and cache
+_system/state/
+
+# ML artefacts (none expected; models are cached outside the repo)
+wandb/
+checkpoints/
+*.pt
+*.safetensors
+*.bin

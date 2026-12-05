@@ -1,0 +1,9 @@
+{
+  "id": "brain-map",
+  "name": "Brain Map",
+  "version": "0.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "Opens the local Brain Map (your saved Reels as an idea map) in a pane. Talks only to 127.0.0.1:8765.",
+  "author": "Charon-68",
+  "isDesktopOnly": true
+}

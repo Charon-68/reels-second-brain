@@ -1,0 +1,45 @@
+{
+  "search": "path:\"Second Brain/Concepts\" OR path:\"Second Brain/Tools\" OR path:\"Second Brain/Techniques\" OR path:\"Second Brain/Ideas\"",
+  "colorGroups": [
+    {
+      "query": "path:\"Second Brain/Concepts\"",
+      "color": {
+        "a": 1,
+        "rgb": 7252222
+      }
+    },
+    {
+      "query": "path:\"Second Brain/Tools\"",
+      "color": {
+        "a": 1,
+        "rgb": 4906624
+      }
+    },
+    {
+      "query": "path:\"Second Brain/Techniques\"",
+      "color": {
+        "a": 1,
+        "rgb": 16498468
+      }
+    },
+    {
+      "query": "path:\"Second Brain/Ideas\"",
+      "color": {
+        "a": 1,
+        "rgb": 12616956
+      }
+    }
+  ],
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "showArrow": false,
+  "textFadeMultiplier": -0.4,
+  "nodeSizeMultiplier": 1.5,
+  "lineSizeMultiplier": 0.55,
+  "centerStrength": 0.45,
+  "repelStrength": 14,
+  "linkStrength": 0.8,
+  "linkDistance": 170
+}

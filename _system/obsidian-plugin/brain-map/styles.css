@@ -1,0 +1,13 @@
+.brain-map-root { padding: 0 !important; overflow: hidden; background: #0A0B0E; position: relative; }
+.brain-map-frame { width: 100%; height: 100%; border: 0; display: block; background: #0A0B0E; }
+
+/* shown only while connecting or when the server is down */
+.brain-map-overlay { position: absolute; inset: 0; display: none; place-items: center; z-index: 2; background: #0A0B0E; }
+.brain-map-overlay.is-visible { display: grid; }
+.brain-map-card { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 420px; padding: 24px; text-align: center; color: #c9cdd6; }
+.brain-map-title { font-size: 15px; font-weight: 600; color: #eef0f4; }
+.brain-map-text { font-size: 12.5px; line-height: 1.5; opacity: 0.7; }
+.brain-map-code { font-size: 11.5px; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); user-select: all; }
+.brain-map-actions { display: flex; gap: 8px; margin-top: 4px; }
+.brain-map-spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(215, 255, 94, 0.18); border-top-color: #D7FF5E; animation: brain-map-spin 0.8s linear infinite; }
+@keyframes brain-map-spin { to { transform: rotate(360deg); } }
