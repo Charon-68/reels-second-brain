@@ -120,10 +120,24 @@ bash _system/pipeline/install_mac.sh          # venv, pairing token, launchd ser
 ```
 
 1. **Vault:** open this folder (or a parent folder) as a vault in Obsidian. The five demo notes show up on the map; delete them whenever you like.
-2. **Extension:** open `chrome://extensions` (or `brave://extensions`), turn on Developer mode, choose *Load unpacked* and pick `_system/extension`. Paste the token from `~/.reels-brain/config.json` into the extension's options.
+2. **Extension:** install it as described in [Install the browser extension](#install-the-browser-extension) below, then paste the token from `~/.reels-brain/config.json` into the extension's options.
 3. **Keys:** open `http://127.0.0.1:8765` → **Settings → Add key** for any provider (Gemini or Groq are good free starts). Keys stay in `~/.reels-brain/config.json` (mode 600).
 4. **Obsidian pane:** copy `_system/obsidian-plugin/brain-map` to `<vault>/.obsidian/plugins/brain-map`, enable it under Community plugins, and optionally enable the CSS snippet from `_system/obsidian/`.
 5. Save Reels as usual. They show up on the map by themselves.
+
+### Install the browser extension
+
+The extension isn't in a browser store yet. It's free to install by hand, and works in Chrome, Brave, Edge, Arc, Opera and other Chromium browsers.
+
+1. Download `reels-to-second-brain-<version>.zip` from the [latest release](https://github.com/Charon-68/reels-second-brain/releases/latest) and unzip it into a folder you'll keep. The browser loads it from there, so don't delete or move that folder.
+2. Open the extensions page: `chrome://extensions`, `brave://extensions` or `edge://extensions`.
+3. Turn on **Developer mode** (a switch, usually top right).
+4. Click **Load unpacked** and choose the unzipped folder (the one that contains `manifest.json`).
+5. Pin it from the puzzle-piece menu if you want the toolbar button, then open its **Options** and paste your token.
+
+Already cloned the repo? You can skip the download and choose `_system/extension` in step 4.
+
+**Updating:** download the new zip, replace the folder's contents, then press the reload icon on the extension's card. Your token is kept. Chrome may show a "developer mode extensions" reminder at startup; that's normal for hand-installed extensions.
 
 <details>
 <summary><b>CLI</b></summary>
